@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUVVO — Bienvenida</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B3A6B;
+  --navy-dark:#0F2447;
+  --green:#4CAF2A;
+  --green-light:#EBF7E5;
+  --green-mid:#2E8A16;
+  --white:#FFFFFF;
+}
+
+html,body{
+  width:100%;height:100%;
+  font-family:'DM Sans',sans-serif;
+  background:#000;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── PHONE SHELL ── */
+.phone{
+  width:390px;height:844px;
+  background:#fff;
+  border-radius:50px;
+  border:10px solid #111;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:126px;height:34px;background:#111;
+  border-radius:0 0 24px 24px;z-index:100;
+}
+
+/* ── SLIDER ── */
+.slider{
+  width:100%;height:100%;
+  position:relative;overflow:hidden;
+}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+.slide.active{transform:translateX(0)}
+.slide.prev{transform:translateX(-100%)}
+
+/* ── SLIDE STRUCTURE ── */
+.slide-top{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.slide-bottom{
+  height:310px;flex-shrink:0;
+  border-radius:28px 28px 0 0;
+  display:flex;flex-direction:column;
+  padding:32px 28px 28px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* SLIDE 1 — gradient fondo rosado claro como Pimer */
+.s1-bg{background:linear-gradient(180deg,#FDE8E0 0%,#fff 60%)}
+.s1-card{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%)}
+
+/* SLIDE 2 */
+.s2-bg{background:linear-gradient(180deg,#E8EEF8 0%,#fff 60%)}
+.s2-card{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%)}
+
+/* SLIDE 3 */
+.s3-bg{background:linear-gradient(180deg,#E4F0E0 0%,#fff 60%)}
+.s3-card{background:linear-gradient(135deg,var(--green-mid) 0%,var(--green) 100%)}
+
+/* SLIDE 4 */
+.s4-bg{background:linear-gradient(180deg,#E8EEF8 0%,#fff 60%)}
+.s4-card{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%)}
+
+/* ── SLIDE CONTENT (bottom) ── */
+.slide-title{
+  font-size:28px;font-weight:800;color:#fff;
+  line-height:1.15;margin-bottom:12px;
+  position:relative;z-index:1;
+}
+.slide-sub{
+  font-size:15px;color:rgba(255,255,255,.75);
+  line-height:1.55;font-weight:400;
+  position:relative;z-index:1;flex:1;
+}
+.slide-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:20px;position:relative;z-index:1;
+}
+.dots{display:flex;gap:7px;align-items:center}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.35);
+  transition:all .3s;
+}
+.dot.active{width:22px;border-radius:20px;background:#fff}
+
+.btn-next{
+  background:#fff;color:var(--navy);
+  border:none;border-radius:50px;
+  padding:13px 26px;
+  font-size:14px;font-weight:700;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+.btn-next:hover{transform:scale(1.03);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.btn-next.green-btn{background:var(--green);color:#fff}
+
+.btn-skip{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff;
+  border-radius:50px;padding:8px 18px;
+  font-size:12px;font-weight:600;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  backdrop-filter:blur(4px);
+}
+
+/* skip top-right */
+.skip-top{
+  position:absolute;top:48px;right:22px;z-index:50;
+  background:rgba(255,255,255,.9);
+  border:none;border-radius:30px;
+  padding:8px 18px;font-size:13px;font-weight:600;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  color:#333;box-shadow:0 2px 8px rgba(0,0,0,.1);
+  transition:opacity .3s;
+}
+.skip-top.hidden{opacity:0;pointer-events:none}
+
+/* ── BACKGROUND DECORATION (card glow blobs) ── */
+.blob{
+  position:absolute;border-radius:50%;
+  filter:blur(40px);pointer-events:none;
+}
+
+/* ═══════════════════════════════════
+   ILLUSTRATIONS (pure CSS + SVG emoji)
+═══════════════════════════════════ */
+
+/* Floating items orbit */
+.orbit-wrap{
+  position:relative;
+  width:280px;height:280px;
+  display:flex;align-items:center;justify-content:center;
+}
+.orbit-center{
+  width:110px;height:110px;
+  position:relative;z-index:2;
+  filter:drop-shadow(0 8px 24px rgba(0,0,0,.15));
+}
+.orbit-item{
+  position:absolute;
+  font-size:36px;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.12));
+  animation:float 3s ease-in-out infinite;
+}
+.orbit-item:nth-child(2){top:4px;left:50%;transform:translateX(-50%);animation-delay:0s}
+.orbit-item:nth-child(3){top:20px;right:20px;animation-delay:.4s}
+.orbit-item:nth-child(4){top:50%;right:0;transform:translateY(-50%);animation-delay:.8s}
+.orbit-item:nth-child(5){bottom:20px;right:24px;animation-delay:1.2s}
+.orbit-item:nth-child(6){bottom:4px;left:50%;transform:translateX(-50%);animation-delay:1.6s}
+.orbit-item:nth-child(7){bottom:20px;left:20px;animation-delay:2s}
+.orbit-item:nth-child(8){top:50%;left:0;transform:translateY(-50%);animation-delay:.2s}
+.orbit-item:nth-child(9){top:20px;left:24px;animation-delay:.6s}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.orbit-item:nth-child(2){animation-name:float2}
+.orbit-item:nth-child(4){animation-name:float3}
+@keyframes float2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+@keyframes float3{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(6px)}}
+
+/* Phone illustration slide 2 */
+.phone-illus{
+  width:110px;height:190px;
+  background:linear-gradient(160deg,#2A2A2A,#111);
+  border-radius:22px;
+  border:4px solid #222;
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  box-shadow:0 12px 32px rgba(0,0,0,.2);
+}
+.phone-illus::before{
+  content:'';
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:50px;height:10px;background:#111;
+  border-radius:0 0 10px 10px;
+}
+.phone-illus-screen{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#C8D8F0,#EEF4FF);
+  border-radius:16px;
+}
+
+/* Megaphone slide 3 */
+.megaphone-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;
+}
+.request-bubble{
+  background:linear-gradient(135deg,var(--navy),#2A5CAA);
+  border-radius:16px 16px 16px 4px;
+  padding:12px 16px;
+  margin-bottom:14px;
+  max-width:240px;
+  box-shadow:0 6px 20px rgba(27,58,107,.25);
+  display:flex;align-items:flex-start;gap:10px;
+}
+.request-bubble-text{
+  font-size:13px;font-weight:700;color:#fff;line-height:1.3;
+}
+.request-bubble-sub{
+  font-size:10px;color:rgba(255,255,255,.65);margin-top:3px;
+  display:flex;align-items:center;gap:3px;
+}
+.mega-emoji{font-size:64px;margin-bottom:8px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.15))}
+
+.arrows-row{
+  display:flex;gap:16px;align-items:center;
+  margin:6px 0 10px;
+}
+.arrow-icon{font-size:16px;color:#aaa}
+
+.specialists-row{
+  display:flex;gap:12px;align-items:flex-end;
+}
+.spec-card-mini{
+  background:#fff;border-radius:14px;
+  padding:10px 12px;text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.1);
+  border:2px solid transparent;
+  transition:all .3s;min-width:80px;
+}
+.spec-card-mini.highlight{
+  border-color:var(--green);
+  box-shadow:0 6px 20px rgba(76,175,42,.2);
+  transform:translateY(-6px);
+}
+.spec-avatar{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;margin:0 auto 5px;
+  position:relative;
+}
+.spec-check{
+  position:absolute;bottom:-2px;right:-2px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--green);color:#fff;
+  font-size:8px;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid #fff;
+}
+.spec-name{font-size:9px;font-weight:700;color:#1B3A6B}
+.spec-loc{font-size:8px;color:#9AABBF}
+
+/* slide 4 checkmarks */
+.feature-row{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:18px;
+}
+.feature-icon{
+  width:50px;height:50px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.feature-text h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:2px}
+.feature-text p{font-size:11px;color:rgba(255,255,255,.65);line-height:1.4}
+
+.luvvo-logo-white{
+  width:100px;height:auto;display:block;
+  filter:brightness(0) invert(1);
+  margin-bottom:14px;
+}
+
+/* ── S4 CTA buttons ── */
+.cta-register{
+  width:100%;background:var(--green);color:#fff;
+  border:none;border-radius:14px;padding:14px;
+  font-size:15px;font-weight:700;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-bottom:10px;
+  box-shadow:0 4px 14px rgba(76,175,42,.35);
+}
+.cta-login{
+  width:100%;background:rgba(255,255,255,.12);color:#fff;
+  border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:13px;
+  font-size:14px;font-weight:600;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+
+/* pulse ring on spec highlighted */
+@keyframes ring-pulse{
+  0%{box-shadow:0 0 0 0 rgba(76,175,42,.4)}
+  70%{box-shadow:0 0 0 10px rgba(76,175,42,0)}
+  100%{box-shadow:0 0 0 0 rgba(76,175,42,0)}
+}
+.spec-card-mini.highlight{animation:ring-pulse 2s ease-out infinite}
+
+/* progress bar on top */
+.progress-strip{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:rgba(255,255,255,.15);z-index:10;
+}
+.progress-fill{
+  height:100%;background:rgba(255,255,255,.7);
+  border-radius:0 3px 3px 0;
+  transition:width .45s cubic-bezier(.4,0,.2,1);
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+
+  <!-- SKIP button -->
+  <button class="skip-top" id="skip-btn" onclick="goToSlide(3)">Omitir</button>
+
+  <div class="slider" id="slider">
+
+    <!-- ══════════════════════════
+         SLIDE 1: BIENVENIDA
+    ══════════════════════════ -->
+    <div class="slide active s1-bg" id="slide-0">
+      <div class="slide-top">
+        <div class="orbit-wrap">
+          <!-- CENTER -->
+          <div class="orbit-center">
+            <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- house body -->
+              <rect x="18" y="52" width="74" height="50" rx="4" fill="#F5E6C8"/>
+              <!-- roof -->
+              <polygon points="10,54 55,12 100,54" fill="#C0392B"/>
+              <!-- chimney -->
+              <rect x="65" y="18" width="10" height="20" rx="2" fill="#A93226"/>
+              <!-- door -->
+              <rect x="40" y="75" width="18" height="27" rx="3" fill="#7B4F2E"/>
+              <circle cx="55" cy="89" r="2" fill="#D4AC0D"/>
+              <!-- windows -->
+              <rect x="22" y="62" width="18" height="14" rx="2" fill="#AED6F1"/>
+              <line x1="31" y1="62" x2="31" y2="76" stroke="#fff" stroke-width="1.5"/>
+              <line x1="22" y1="69" x2="40" y2="69" stroke="#fff" stroke-width="1.5"/>
+              <rect x="70" y="62" width="18" height="14" rx="2" fill="#AED6F1"/>
+              <line x1="79" y1="62" x2="79" y2="76" stroke="#fff" stroke-width="1.5"/>
+              <line x1="70" y1="69" x2="88" y2="69" stroke="#fff" stroke-width="1.5"/>
+              <!-- grass -->
+              <ellipse cx="55" cy="102" rx="38" ry="6" fill="#2ECC71" opacity=".6"/>
+              <ellipse cx="55" cy="102" rx="28" ry="4" fill="#27AE60" opacity=".7"/>
+            </svg>
+          </div>
+          <!-- ORBIT ITEMS -->
+          <div class="orbit-item" style="top:0px;left:50%;margin-left:-18px">🔧</div>
+          <div class="orbit-item" style="top:16px;right:14px">🪚</div>
+          <div class="orbit-item" style="top:50%;right:-8px;margin-top:-18px">📏</div>
+          <div class="orbit-item" style="bottom:16px;right:14px">🌿</div>
+          <div class="orbit-item" style="bottom:-4px;left:50%;margin-left:-18px">🫧</div>
+          <div class="orbit-item" style="bottom:16px;left:14px">🛠️</div>
+          <div class="orbit-item" style="top:50%;left:-8px;margin-top:-18px">🪣</div>
+          <div class="orbit-item" style="top:16px;left:14px">💡</div>
+        </div>
+      </div>
+      <div class="slide-bottom s1-card">
+        <!-- glow blob -->
+        <div class="blob" style="width:200px;height:200px;background:rgba(76,175,42,.2);top:-60px;right:-40px"></div>
+        <div class="blob" style="width:150px;height:150px;background:rgba(255,255,255,.05);bottom:-30px;left:-30px"></div>
+        <div class="progress-strip"><div class="progress-fill" style="width:25%"></div></div>
+        <div class="slide-title">¡Bienvenido<br>a LUVVO!</div>
+        <div class="slide-sub">Conectamos a personas con los mejores especialistas certificados para los proyectos de tu hogar.</div>
+        <div class="slide-nav">
+          <div class="dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <button class="btn-next" onclick="nextSlide()">Continuar <span style="font-size:16px">→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         SLIDE 2: QUÉ ES LUVVO
+    ══════════════════════════ -->
+    <div class="slide s2-bg" id="slide-1">
+      <div class="slide-top">
+        <div class="orbit-wrap" style="width:260px;height:260px">
+          <!-- phone center -->
+          <div class="orbit-center" style="width:90px;height:155px">
+            <div class="phone-illus">
+              <div class="phone-illus-screen">
+                <!-- mini UI on phone screen -->
+                <svg viewBox="0 0 82 162" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+                  <rect width="82" height="162" fill="url(#grad)" rx="16"/>
+                  <defs><linearGradient id="grad" x1="0" y1="0" x2="82" y2="162"><stop offset="0%" stop-color="#C8D8F0"/><stop offset="100%" stop-color="#EEF4FF"/></linearGradient></defs>
+                  <!-- nav bar -->
+                  <rect x="8" y="14" width="66" height="8" rx="4" fill="#1B3A6B" opacity=".15"/>
+                  <!-- cards -->
+                  <rect x="8" y="30" width="30" height="22" rx="6" fill="#1B3A6B" opacity=".12"/>
+                  <rect x="44" y="30" width="30" height="22" rx="6" fill="#4CAF2A" opacity=".15"/>
+                  <rect x="8" y="58" width="66" height="14" rx="5" fill="#1B3A6B" opacity=".08"/>
+                  <rect x="8" y="78" width="66" height="14" rx="5" fill="#1B3A6B" opacity=".06"/>
+                  <rect x="8" y="98" width="66" height="14" rx="5" fill="#1B3A6B" opacity=".04"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- orbit services -->
+          <div class="orbit-item" style="top:-4px;left:50%;margin-left:-18px;font-size:30px;animation-delay:0s">⚡</div>
+          <div class="orbit-item" style="top:10px;right:8px;font-size:28px;animation-delay:.3s">🎨</div>
+          <div class="orbit-item" style="top:50%;right:-14px;margin-top:-14px;font-size:28px;animation-delay:.7s">❄️</div>
+          <div class="orbit-item" style="bottom:10px;right:8px;font-size:28px;animation-delay:1.1s">🌱</div>
+          <div class="orbit-item" style="bottom:-4px;left:50%;margin-left:-18px;font-size:28px;animation-delay:1.5s">🔩</div>
+          <div class="orbit-item" style="bottom:10px;left:8px;font-size:28px;animation-delay:1.9s">🪟</div>
+          <div class="orbit-item" style="top:50%;left:-14px;margin-top:-14px;font-size:28px;animation-delay:.9s">💧</div>
+          <div class="orbit-item" style="top:10px;left:8px;font-size:28px;animation-delay:.5s">🔨</div>
+        </div>
+      </div>
+      <div class="slide-bottom s2-card">
+        <div class="blob" style="width:180px;height:180px;background:rgba(255,255,255,.07);top:-50px;left:-30px"></div>
+        <div class="blob" style="width:140px;height:140px;background:rgba(76,175,42,.15);bottom:-20px;right:-20px"></div>
+        <div class="progress-strip"><div class="progress-fill" style="width:50%"></div></div>
+        <div class="slide-title">¿Qué es<br>LUVVO?</div>
+        <div class="slide-sub">La plataforma mexicana que te conecta con especialistas certificados para cualquier servicio de tu hogar — rápido, seguro y transparente.</div>
+        <div class="slide-nav">
+          <div class="dots">
+            <div class="dot"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <button class="btn-next" onclick="nextSlide()">Continuar <span style="font-size:16px">→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         SLIDE 3: CÓMO FUNCIONA
+    ══════════════════════════ -->
+    <div class="slide s3-bg" id="slide-2">
+      <div class="slide-top">
+        <div class="megaphone-wrap">
+          <!-- request bubble -->
+          <div class="request-bubble">
+            <span style="font-size:24px;flex-shrink:0">🔧</span>
+            <div>
+              <div class="request-bubble-text">Necesito arreglar el cableado de mi cocina</div>
+              <div class="request-bubble-sub">
+                <span>👤</span> Hugo R. &nbsp;·&nbsp; <span>📍</span> Guadalajara
+              </div>
+            </div>
+          </div>
+          <!-- megaphone -->
+          <div class="mega-emoji">📣</div>
+          <!-- arrows spreading out -->
+          <div class="arrows-row">
+            <div style="font-size:20px;transform:rotate(-30deg);color:#4CAF2A">↗</div>
+            <div style="font-size:22px;color:#4CAF2A">↑</div>
+            <div style="font-size:20px;transform:rotate(30deg);color:#4CAF2A">↗</div>
+          </div>
+          <!-- specialists responding -->
+          <div class="specialists-row">
+            <div class="spec-card-mini">
+              <div class="spec-avatar" style="background:#EEF2F9;color:#1B3A6B">
+                JP
+              </div>
+              <div class="spec-name">Jorge P.</div>
+              <div class="spec-loc">⭐ 4.7</div>
+            </div>
+            <div class="spec-card-mini highlight">
+              <div class="spec-avatar" style="background:#EBF7E5;color:#2E8A16">
+                CR
+                <div class="spec-check">✓</div>
+              </div>
+              <div class="spec-name">Carlos R.</div>
+              <div class="spec-loc" style="color:#2E8A16;font-weight:700">$650 · 2h</div>
+            </div>
+            <div class="spec-card-mini">
+              <div class="spec-avatar" style="background:#F0EEF9;color:#5247A8">
+                AV
+              </div>
+              <div class="spec-name">Ana V.</div>
+              <div class="spec-loc">⭐ 4.8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-bottom s3-card">
+        <div class="blob" style="width:200px;height:200px;background:rgba(255,255,255,.08);top:-60px;right:-40px"></div>
+        <div class="progress-strip"><div class="progress-fill" style="width:75%"></div></div>
+        <div class="slide-title">¿Cómo<br>funciona?</div>
+        <div class="slide-sub">Publica lo que necesitas y recibe ofertas de múltiples especialistas. Compara precios, ratings y mensajes — tú eliges al mejor.</div>
+        <div class="slide-nav">
+          <div class="dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+          </div>
+          <button class="btn-next" onclick="nextSlide()">Continuar <span style="font-size:16px">→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         SLIDE 4: LISTO / CTA
+    ══════════════════════════ -->
+    <div class="slide s4-bg" id="slide-3">
+      <div class="slide-top">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:0;padding:20px">
+          <!-- Big logo -->
+            <img src="logo_vvo.png" alt="LUVVO" style="width:160px;height:auto;display:block;margin-bottom:24px;filter:drop-shadow(0 4px 16px rgba(27,58,107,.15))">
+          <!-- features list -->
+          <div style="width:100%;max-width:300px">
+            <div class="feature-row" style="background:rgba(27,58,107,.06);border-radius:14px;padding:12px 14px;margin-bottom:10px">
+              <div class="feature-icon" style="background:#EEF2F9;font-size:22px">🔒</div>
+              <div class="feature-text">
+                <h4 style="color:var(--navy);font-size:13px">Especialistas verificados</h4>
+                <p style="color:#5A6A85">Certificados y con historial de trabajos reales</p>
+              </div>
+            </div>
+            <div class="feature-row" style="background:rgba(76,175,42,.07);border-radius:14px;padding:12px 14px;margin-bottom:10px">
+              <div class="feature-icon" style="background:#EBF7E5;font-size:22px">💬</div>
+              <div class="feature-text">
+                <h4 style="color:var(--navy);font-size:13px">Chat dentro de la app</h4>
+                <p style="color:#5A6A85">Comunícate de forma segura sin compartir datos</p>
+              </div>
+            </div>
+            <div class="feature-row" style="background:rgba(27,58,107,.06);border-radius:14px;padding:12px 14px">
+              <div class="feature-icon" style="background:#EEF2F9;font-size:22px">🏆</div>
+              <div class="feature-text">
+                <h4 style="color:var(--navy);font-size:13px">Tú controlas todo</h4>
+                <p style="color:#5A6A85">Compara ofertas y elige la mejor para ti</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-bottom s4-card" style="height:290px">
+        <div class="blob" style="width:200px;height:200px;background:rgba(76,175,42,.15);top:-60px;right:-40px"></div>
+        <div class="blob" style="width:150px;height:150px;background:rgba(255,255,255,.06);bottom:-20px;left:-20px"></div>
+        <div class="progress-strip"><div class="progress-fill" style="width:100%"></div></div>
+        <div class="slide-title" style="font-size:24px;margin-bottom:8px">¡Comienza ahora!</div>
+        <div class="slide-sub" style="font-size:13px;flex:0;margin-bottom:18px">Únete a miles de mexicanos que ya encontraron al especialista ideal.</div>
+        <button class="cta-register" onclick="window.location.href='luvvo-cliente-v2.html'">
+          <span style="font-size:18px">🚀</span> Crear cuenta gratis
+        </button>
+        <button class="cta-login" onclick="window.location.href='luvvo-cliente-v2.html'">
+          <span style="font-size:16px">👤</span> Ya tengo cuenta
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /slider -->
+</div><!-- /phone -->
+
+<script>
+let current = 0;
+const total = 4;
+
+function goToSlide(n) {
+  const slides = document.querySelectorAll('.slide');
+  const skip = document.getElementById('skip-btn');
+
+  slides[current].classList.remove('active');
+  slides[current].classList.add('prev');
+
+  setTimeout(() => {
+    slides[current].classList.remove('prev');
+  }, 460);
+
+  current = n;
+  slides[current].classList.add('active');
+
+  // hide skip on last slide
+  if (current === total - 1) {
+    skip.classList.add('hidden');
+  } else {
+    skip.classList.remove('hidden');
+  }
+}
+
+function nextSlide() {
+  if (current < total - 1) goToSlide(current + 1);
+}
+
+// Swipe support
+let startX = 0;
+const slider = document.getElementById('slider');
+slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+slider.addEventListener('touchend', e => {
+  const diff = startX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) {
+    if (diff > 0 && current < total - 1) nextSlide();
+    else if (diff < 0 && current > 0) goToSlide(current - 1);
+  }
+});
+
+// Mouse drag support (desktop)
+let mouseStartX = 0;
+let isDragging = false;
+slider.addEventListener('mousedown', e => { mouseStartX = e.clientX; isDragging = true; });
+slider.addEventListener('mouseup', e => {
+  if (!isDragging) return;
+  isDragging = false;
+  const diff = mouseStartX - e.clientX;
+  if (Math.abs(diff) > 40) {
+    if (diff > 0 && current < total - 1) nextSlide();
+    else if (diff < 0 && current > 0) goToSlide(current - 1);
+  }
+});
+slider.addEventListener('mouseleave', () => { isDragging = false; });
+</script>
+</body>
+</html>
